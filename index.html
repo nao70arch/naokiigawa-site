@@ -571,6 +571,15 @@
   }
   body.lb-open{overflow:hidden}
 
+  /* ===== FOOTER: one copyright line at the very bottom of
+     every page (Index, Read and the work details alike) —
+     it stands after <main>, outside the views, so the same
+     line closes every page. Set in the site's one type at
+     the site's one size and weight, aligned to the content's
+     left edge (the wrap's 12px), with no rule or other
+     decoration. ===== */
+  .site-footer{flex:none;padding:24px 12px 20px;font-size:15px;line-height:1.4;color:var(--ink)}
+
 </style>
 </head>
 <body data-lang="ja" data-clang="ja">
@@ -788,7 +797,7 @@
     <div class="p-main">
       <h2 class="p-name">井川直樹</h2>
       <div class="d-flow">
-        <p class="d-val"><span class="lang-ja">1998 京都生まれ、神奈川県秦野育ち。2023 東京都市大学大学院 修了（総代）。2023 大島アトリエ 勤務。</span><span class="lang-en">Born in Kyoto in 1998 and raised in Hadano, Kanagawa. Completed the master's programme at Tokyo City University in 2023 as valedictorian. Joined Oshima Atelier in 2023.</span></p>
+        <p class="d-val"><span class="lang-ja">1998年、京都に生まれ、神奈川県秦野で育つ。2023年に東京都市大学大学院を修了（総代）。同年より大島アトリエに勤務。</span><span class="lang-en">Born in Kyoto in 1998 and raised in Hadano, Kanagawa. He completed his master's studies at Tokyo City University in 2023, graduating as valedictorian, and joined Oshima Atelier the same year.</span></p>
         <p class="d-sep">／</p>
         <p class="d-val"><span class="lang-ja">第21回 JIA大学院修士設計展 優秀賞<br>東京都市大学 修士設計展 内藤廣賞<br>日本建築学会 第16回 SSS 優秀賞<br>東京都市大学（学術研究賞、修士設計優秀賞、学術活動奨励賞、卒業設計優秀賞）</span><span class="lang-en">Excellence Award — 21st JIA Graduate Thesis Exhibition<br>Hiroshi Naito Award — Tokyo City University Master's Thesis Exhibition<br>Excellence Award — 16th SSS, Architectural Institute of Japan<br>Tokyo City University — Academic Research Award; Master's Thesis Excellence Award; Academic Activity Encouragement Award; Graduation Thesis Excellence Award</span></p>
         <p class="d-sep">／</p>
@@ -876,6 +885,9 @@
   </section>
 
 </main>
+
+<!-- Copyright: one line at the very bottom of every page. -->
+<footer class="site-footer">© 2026 NAOKI IGAWA</footer>
 
 <!-- ============ LIGHTBOX: enlarged view of a detail
      page's picture. It opens below the site header; while
