@@ -57,12 +57,17 @@
   body[data-clang="en"] .lang-ja{display:none !important}
 
   /* ===== Header: two rows on one grid, after johyunseok.kr.
-     Row 1: NAOKI IGAWA at the top left as plain text — it is
-     NOT a link and cannot be pressed. The two page links,
-     Index (the works index) and Read (the profile page),
-     sit together as one pair, spaced like Architecture /
-     Graphic in the row below, and the pair begins at the
-     halfway point of the header; the language switch at
+     Row 1: NAOKI IGAWA at the top left IS the link back to
+     the index — there is no "Index" word anywhere in the
+     header. Pressing the name returns to the index, and
+     while the index is open the name shows selected
+     (gray), exactly as the old Index link did. The Read
+     link (the profile page) begins at the header's halfway
+     point, spaced like Architecture / Graphic in the row
+     below; on every page except the index a "←" stands
+     immediately to Read's right and also returns to the
+     index (restoring the index's display and scroll, as
+     any return does). The language switch at
      the top right as a globe symbol; tapping it opens a
      small selection panel listing the languages, and
      picking one switches the site.
@@ -87,14 +92,16 @@
      and CSS shows the matching .hdr-group). This header
      row is the same on phone and desktop, except that the
      IMG / TXT toggle is hidden on a PC detail page, where
-     both panes already show at once. No back
-     button, no + button, no = button.
+     both panes already show at once. No + button, no =
+     button; the only way back is row 1's name and ←.
      The name is set in exactly the same type as the menu items —
      same face, size and weight, no larger display treatment.
      The item for the page currently open is gray while
-     the other page link stays black (see .h-link.cur); the name
-     is always black, since it is not part of that pair.
-     Every header label is English at all times: Index, Read,
+     the other page link stays black (see .h-link.cur): on
+     the index that gray item is the name itself; on the
+     Read page it is Read; on detail pages neither is
+     current, so both stay black.
+     Every header label is English at all times: Read,
      the display toggle words and the detail back link never
      switch with the site's language setting. ===== */
   .site-header{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--bg);
@@ -103,25 +110,46 @@
   .h-link{display:inline-flex;align-items:center;min-height:36px;padding:0 4px;
     font-size:15px;line-height:1.3;color:var(--ink);white-space:nowrap;justify-self:start}
   .site-name{font-weight:400}
-  /* The name is plain text in the same type as the links —
-     no hover, no underline, nothing to press. */
+  /* The name is the index link, set in the same type as
+     the other links — it carries the shared .h-link
+     behaviour (gray on mouse hover; gray while the index
+     is open, via .cur). No underline, no colour block. */
   .h-name{grid-column:1;grid-row:1;display:inline-flex;align-items:center;min-height:36px;
     padding:0 4px;font-size:15px;line-height:1.3;color:var(--ink);white-space:nowrap;justify-self:start}
-  /* Index and Read form one pair, taken out of the grid and
+  /* Read — with the "←" immediately after it on every
+     page except the index — is taken out of the grid and
      begun at the header's halfway point (left:50%). Inside
-     the pair they keep the Architecture / Graphic distance
-     of the row below: the filter words' 22px flex gap plus
-     their 2px side padding each side is a 26px visual gap,
-     so the links — which carry 4px side padding — take a
-     20px flex gap for the same 28px visual rhythm (the
-     pair's own outer padding matches too). */
+     the pair the items keep the Architecture / Graphic
+     distance of the row below: the filter words' 22px flex
+     gap plus their 2px side padding each side is a 26px
+     visual gap, so the links — which carry 4px side
+     padding — take a 20px flex gap for the same 28px
+     visual rhythm (the pair's own outer padding matches
+     too). */
   .h-nav{position:absolute;left:50%;top:14px;height:36px;
     display:flex;align-items:center;gap:20px}
+  /* The "←" back-to-index mark shows on every page except
+     the index itself — the detail pages and the Read page:
+     the router stamps the view on body[data-view] and CSS
+     shows it for every non-index view. It is an ordinary
+     index link, so returning from a detail page restores
+     the index's display and scroll position like any other
+     return. While the lightbox is open the whole .h-nav is
+     hidden (see the body.lb-open rules below), so the "←"
+     hides with it. */
+  .h-back{display:none}
+  body[data-view="view-profile"] .h-back,
+  body[data-view="view-work-ane"] .h-back,
+  body[data-view="view-work-bath"] .h-back,
+  body[data-view="view-graphic-item"] .h-back,
+  body[data-view="view-work-graphic"] .h-back{display:inline-flex}
   /* Display toggle (Text / Image, in that order) sits at
      the far right of row 2 — pushed there by margin-left:auto
      inside the full-width .h-filters row, no parentheses —
-     and shows where it switches something: on the index at
-     every width, and on detail pages on a phone. The Read
+     and shows where it switches something: on the index on
+     a phone only — on a PC the index is the text list alone
+     (with the hover preview) and shows no toggle — and on
+     detail pages on a phone. The Read
      page is text only and shows no toggle, and on a PC
      detail page both panes are already on screen, so the
      toggle would change nothing and is hidden there (see
@@ -163,8 +191,8 @@
   /* On a detail page the second row's left slot carries
      the work's title with its year beside it — plain text,
      not a link — in the same row as the IMG / TXT toggle
-     at the far right. There is no back button: the Index
-     link in the first row is how visitors return. The
+     at the far right. The name in the first row, and the
+     ← beside Read, are how visitors return. The
      router fills the title and year for the current work
      (see #hdr-detail-title / #hdr-detail-year in route()).
      It sits in the shared header, so it shows identically
@@ -181,7 +209,7 @@
      never an underline. The current page is shown by colour
      alone: its link is gray and the other page link stays
      black. On detail pages neither link is current, so both
-     stay black. NAOKI IGAWA is always black. */
+     stay black. */
   .h-link:hover{background:transparent;color:var(--ink);text-decoration:none}
   /* Hovering a header link turns it gray, like the index
      rows — mouse devices only, so a touch tap never leaves
@@ -278,11 +306,13 @@
   @media(prefers-reduced-motion:reduce){.view.active{animation:none}}
 
   /* ===== INDEX: the index itself, full width — a plain table
-     of every work (title / category / year).
-     There is no image stage and no hover preview: hovering a
-     row turns the row's text gray, and the year
-     sits flush right at the edge. The list
-     scrolls inside the viewport height below the chrome.
+     of every work (title / category / year), the year flush
+     right at the edge. The list scrolls inside the viewport
+     height below the chrome. On a PC (mouse only) hovering a
+     row gives the row a light gray background and floats the
+     work's picture small beside the cursor, following it,
+     with a caption under it — the AS-style preview below;
+     on touch devices there is no preview, only the list.
      Same sans everywhere, upright (no italic). ===== */
   #view-top{padding-top:0}
   .idx-layout{height:calc(100dvh - 142px);min-height:320px}
@@ -292,14 +322,18 @@
     .idx-list{overflow:visible;height:auto;padding-bottom:10px}
   }
   .index-table{border-top:none;background:var(--bg)}
+  /* The rows' 4px left inset puts their titles on the
+     site's one left line (see the .d-info rule below); the
+     year stays flush right and the rule under each row
+     still spans the row's full width. */
   .irow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr) auto;gap:12px;align-items:center;
-    padding:9px 0;border-bottom:.5px solid var(--line);cursor:pointer;background:var(--bg)}
-  /* Hovering a row turns all of the row's text gray — title,
-     category and year alike; no fill, no underbar.
+    padding:9px 0 9px 4px;border-bottom:.5px solid var(--line);cursor:pointer;background:var(--bg)}
+  /* Hovering a row gives the row a light gray background —
+     the AS-style hover, with the work's picture floated at
+     the right of the screen (see .idx-preview below).
      Mouse only, like the other hover effects on the site. */
   @media(hover:hover) and (pointer:fine){
-    .irow:hover .c-title .t-ja,.irow:hover .c-title .t-en,
-    .irow:hover .cell,.irow:hover .c-year{color:var(--gray)}
+    .irow:hover{background:#f2f2f2}
   }
   .irow:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
   .irow .c-title{min-width:0;overflow:hidden}
@@ -309,7 +343,7 @@
   .irow .cell{font-size:15px;color:var(--ink);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   .irow .c-year{text-align:right;font-size:15px;color:var(--ink);white-space:nowrap;line-height:1.4}
   @media(max-width:900px){
-    .irow{grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr) auto;gap:10px;padding:8px 0}
+    .irow{grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr) auto;gap:10px;padding:8px 0 8px 4px}
     .irow .c-title .t-en,.irow .c-title .t-ja,.irow .cell,.irow .c-year{font-size:15px}
   }
   @media(max-width:560px){
@@ -322,8 +356,28 @@
     .irow{grid-template-columns:minmax(0,1fr) auto auto;gap:12px}
   }
 
+  /* ===== INDEX hover preview, after AS (PC, mouse only):
+     while a text-list row is hovered, that work's picture
+     floats small beside the cursor and follows it as it
+     moves over the list (the script sets left / top on
+     every mousemove), and a caption under the picture
+     lines up the work's title, year and category (deepest
+     name). The script fills and shows it only in a
+     hover-capable, fine-pointer environment, so touch
+     devices never see it; it never takes pointer events,
+     so the row beneath stays clickable through it. ===== */
+  .idx-preview{position:fixed;left:0;top:0;
+    width:min(20vw,300px);z-index:40;pointer-events:none}
+  .idx-preview img{display:block;width:100%;height:auto;max-height:40vh;object-fit:contain}
+  .idx-preview-cap{display:flex;align-items:baseline;gap:28px;margin-top:12px;
+    font-size:15px;line-height:1.4;color:var(--ink)}
+  .idx-preview-cap .ip-year,.idx-preview-cap .ip-cat{white-space:nowrap;flex:none}
+  @media(hover:none),(pointer:coarse){
+    .idx-preview{display:none !important}
+  }
+
   /* ===== TABLEAU / graphic wall ===== */
-  .page-head{padding:8px 0 22px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .page-head{padding:8px 0 22px 4px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
   .page-head h2{font-family:var(--sans);font-style:normal;font-weight:400;font-size:15px;margin:0;line-height:1.2}
   .page-head .ph-jp{font-size:15px;color:var(--ink)}
   /* Gallery layout — images only, at the full width of the
@@ -340,14 +394,12 @@
      header's category words filter: a selected category's
      block is the only one shown; with nothing selected both
      show. */
-  /* The index's image display differs by device — the
-     markup's two .wall-col wrappers dissolve
-     (display:contents) so every tile takes one cell of
-     the grid:
-     — PC ( wider than 640px ): shown SMALL — a
-       four-column wall of small images.
-     — Phone ( 640px and under ): a two-column wall.
-     The whole image display scrolls together as one area. */
+  /* The index's image display is a phone-only display — on
+     a PC the index is the text list alone, so the wall never
+     shows there. On a phone the markup's two .wall-col
+     wrappers dissolve (display:contents) so every tile
+     takes one cell of the two-column grid. The whole image
+     display scrolls together as one area. */
   .idx-image{height:calc(100dvh - 142px);min-height:320px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:70px}
   .idx-wall{grid-template-columns:repeat(4,1fr);gap:20px;padding:0 0 10px;align-items:start}
   @media(max-width:640px){
@@ -389,6 +441,17 @@
   /* Real images: shown at their natural aspect ratio, full column
      width, never cropped. */
   .work-img{display:block;width:100%;height:auto;background:var(--bg)}
+  /* Images are never selectable and never draggable. Clicking
+     through pictures — above all the lightbox's click-to-move
+     navigation — otherwise lets the browser's selection take
+     the picture itself after a few clicks or a short drag,
+     painting the whole picture with the orange ::selection
+     highlight (see the user's screenshot). Text selection is
+     NOT affected: prose still selects and highlights orange
+     exactly as before; only img elements are excluded. The
+     matching dragstart guard in the script covers the browsers
+     where -webkit-user-drag does not apply. */
+  img{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
   /* ===== PROFILE: no typographic display treatment: every
      word on the page is set in the same face, at the same size
      and the same weight. There is NO item switching: the whole
@@ -404,7 +467,9 @@
      further tabs can join it later. The Read page is
      text only — no image display. One plain column, single
      page scroll, the same layout on phone and PC. ===== */
-  .p-main{padding:14px 0 10px}
+  /* The 4px left inset puts the Read page's text on the
+     site's one left line (see the .d-info rule below). */
+  .p-main{padding:14px 0 10px 4px}
   .p-name{font-size:15px;font-weight:400;margin:0 0 28px;line-height:1.5}
   /* Publication entries whose work is known link to that work's
      detail page. The work links carry no underline in any state;
@@ -419,7 +484,7 @@
      desktop — the header's second row carries the work's
      title with its year beside it at the left and, where
      the IMG / TXT toggle applies, at the right (see
-     .hdr-detail) — there is no back button, and the body
+     .hdr-detail) — and the body
      repeats neither the title nor the year: below the
      header, the content begins at once. How the content
      is arranged differs by device: on a phone one display
@@ -452,18 +517,33 @@
        as before — CSS off body[data-mode] hides the
        pane that is not chosen. */
   .d-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;align-items:start;padding:8px 0 60px}
+  /* The site's ONE left line for text: the header's name
+     and the detail title row begin at 16px from the edge —
+     the header's 12px page inset plus the 4px side padding
+     those header items carry. The detail text column takes
+     a matching 4px left inset on top of the wrap's 12px, so
+     every block in it — the type value, the award / press
+     lines, the ／ separator lines and the body — starts
+     exactly under NAOKI IGAWA and the title row, on phone
+     (TXT display) and PC (left column) alike. The profile
+     column (.p-main), the index rows (.irow) and the footer
+     take the same inset, so no page's text starts off the
+     line. The pictures keep their present placement — only
+     text moves onto the line. */
+  .d-info{padding-left:4px}
   @media(max-width:640px){
     .d-grid{display:block}
     body[data-mode="image"] .d-info{display:none}
     body[data-mode="text"] .d-images{display:none}
   }
-  /* On a PC detail page the IMG / TXT toggle would change
-     nothing — both panes are already on screen — so it is
-     not shown there. (The general rule: a toggle that
-     changes nothing is hidden. On the index the toggle
-     always switches, so it stays at every width; on a
-     phone detail page it stays too.) */
+  /* On a PC the IMG / TXT toggle would change nothing — on
+     a detail page both panes are already on screen, and the
+     index is the text list alone — so it is not shown in
+     either place. (The general rule: a toggle that changes
+     nothing is hidden. On a phone the toggle stays, on the
+     index and on detail pages alike.) */
   @media(min-width:641px){
+    body[data-view="view-top"] .h-viewtoggle,
     body[data-view="view-work-ane"] .h-viewtoggle,
     body[data-view="view-work-bath"] .h-viewtoggle,
     body[data-view="view-graphic-item"] .h-viewtoggle{display:none}
@@ -515,7 +595,7 @@
      area is padded to start below the header, so the
      header — the name and the work's title and year stay
      visible on top. While the view is open, though, the
-     Index / Read links and the language switch's globe
+     ← / Read links and the language switch's globe
      are hidden, and a × button stands in the globe's
      exact place at the header's top right (see the
      .hdr-close rules below); it or the Escape key closes
@@ -543,8 +623,8 @@
      handler below); with a single picture neither class is
      set and the cursor stays default. The close button is
      a <button>, so it keeps the ordinary pointer cursor. */
-  .lightbox.lb-go-next{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpolyline points='20,10 38,28 20,46' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E") 28 28,pointer}
-  .lightbox.lb-go-prev{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpolyline points='36,10 18,28 36,46' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E") 28 28,pointer}
+  .lightbox.lb-go-next{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpolyline points='20,10 38,28 20,46' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 28 28,pointer}
+  .lightbox.lb-go-prev{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpolyline points='36,10 18,28 36,46' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 28 28,pointer}
   /* The close button stands in the header, in the language
      switch's globe's exact place: while the enlarged view
      is open (body.lb-open) the Index / Read links and the
@@ -575,24 +655,27 @@
      every page (Index, Read and the work details alike) —
      it stands after <main>, outside the views, so the same
      line closes every page. Set in the site's one type at
-     the site's one size and weight, aligned to the content's
-     left edge (the wrap's 12px), with no rule or other
-     decoration. ===== */
-  .site-footer{flex:none;padding:24px 12px 20px;font-size:15px;line-height:1.4;color:var(--ink)}
+     the site's one size and weight, aligned to the site's
+     one left line (16px — see the .d-info rule above), with
+     no rule or other decoration. ===== */
+  .site-footer{flex:none;padding:24px 12px 20px 16px;font-size:15px;line-height:1.4;color:var(--ink)}
 
 </style>
 </head>
 <body data-lang="ja" data-clang="ja">
 
 <!-- Header: two rows on one grid, after johyunseok.kr.
-     Row 1: NAOKI IGAWA at the top left as plain text — not a
-     link, it cannot be pressed. The two page links, Index
-     (the works index) and Read (the profile page), sit
-     together as a pair spaced like Architecture / Graphic
-     below, beginning at the header's halfway point; the
-     language switch at the top right as a globe symbol —
-     tapping it opens a small selection panel listing the
-     languages, and picking one switches the site.
+     Row 1: NAOKI IGAWA at the top left is the index link —
+     pressing it returns to the index (there is no "Index"
+     word in the header), and it shows gray while the index
+     is open. The Read link (the profile page) begins at
+     the header's halfway point, spaced like Architecture /
+     Graphic below; on every page except the index a "←"
+     stands immediately to Read's right and also returns to
+     the index. The language switch at the top right as a
+     globe symbol — tapping it opens a small selection
+     panel listing the languages, and picking one switches
+     the site.
      The link for the page currently open is gray and
      the other page link stays black.
      Row 2: on the index, the Architecture / Graphic
@@ -604,18 +687,22 @@
      in one flow with no switching, and the word leaves
      room for further tabs beside it; on detail pages, the work's title with
      its year beside it in the same slot — always shown, in
-     both display modes, with no back button anywhere;
-     and — on the index and detail pages — the Image / Text
+     both display modes (the way back is row 1's name, or
+     the ← beside Read);
+     and — where a display choice exists (the index on a
+     phone, and detail pages on a phone) — the Image / Text
      display toggle at the far right of the row, with no
-     parentheses around it.
+     parentheses around it. On a PC the index is the text
+     list alone and detail pages show both panes at once,
+     so no toggle stands there.
      All header labels are written in English directly in the
      markup — no data-i18n — so the header stays English no
      matter which site language is selected. -->
 <header class="site-header">
-  <span class="site-name h-name">NAOKI IGAWA</span>
+  <a class="site-name h-name h-link nav-main" href="#/" data-nav>NAOKI IGAWA</a>
   <nav class="h-nav">
-    <a class="h-link nav-main h-index" href="#/" data-nav>Index</a>
     <a class="h-link nav-main h-read" href="#/profile" data-nav>Read</a>
+    <a class="h-link h-back" href="#/" data-nav aria-label="Index">←</a>
   </nav>
   <div class="h-filters">
     <div class="hdr-group" data-for="index">
@@ -641,7 +728,7 @@
   <div class="lang-switch">
     <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Language" aria-haspopup="true" aria-expanded="false"><svg class="globe-ic" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18"/><path d="M4.6 6.8h14.8"/><path d="M4.6 17.2h14.8"/></svg></button>
     <!-- While a picture is enlarged, the globe and the
-         Index / Read links are hidden and this × stands
+         ← / Read links are hidden and this × stands
          in the globe's place, closing the enlarged view
          (see the .hdr-close rules and body.lb-open). -->
     <button type="button" class="hdr-close" id="lb-close" aria-label="Close"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg></button>
@@ -654,13 +741,15 @@
 
 <main class="wrap">
 
-  <!-- ============ INDEX: the site's one works page, in two
-       displays chosen in the header — Text (every work as
-       one row) or Image (the four-column wall of small
-       images). Both displays group the works by category
-       block, Architecture then Graphic, with no heading
-       text, and the header's category words filter which
-       category is shown. ============ -->
+  <!-- ============ INDEX: the site's one works page. On a
+       PC it is the Text list alone (every work as one row),
+       with the AS-style hover preview floated at the right;
+       on a phone the header's TXT / IMG toggle switches
+       between the Text list and the Image wall (the
+       two-column wall of small images). Both displays group
+       the works by category block, Architecture then
+       Graphic, with no heading text, and the header's
+       category words filter which category is shown. ============ -->
   <section class="view" id="view-top">
     <div class="idx-layout" id="idx-textwrap" hidden>
       <div class="idx-list">
@@ -783,6 +872,18 @@
         </div>
       </div>
     </div>
+    <!-- AS-style hover preview (PC, mouse only): filled by
+         the script from the hovered row — its picture
+         (the row's data-img), title, year and category —
+         and floated small beside the cursor, following it
+         as it moves over the list. Hidden
+         until a row is hovered; never shown on touch
+         devices, and it never takes pointer events, so
+         rows stay clickable while it is up. -->
+    <div class="idx-preview" id="idx-preview" hidden>
+      <img id="idx-preview-img" alt="">
+      <div class="idx-preview-cap"><span class="ip-title" id="idx-preview-title"></span><span class="ip-year" id="idx-preview-year"></span><span class="ip-cat" id="idx-preview-cat"></span></div>
+    </div>
   </section>
 
   <!-- ============ PROFILE: everything on ONE page, no item
@@ -809,7 +910,7 @@
   <!-- ============ GRAPHIC wall ============ -->
   <section class="view" id="view-work-graphic">
     <div class="page-head"><h2><span data-i18n="graphic">Graphic</span></h2><span class="ph-jp"><span data-i18n="graphicSub">Book / Zine / Poster — 2021–2023</span></span></div>
-    <p style="margin:0 0 26px"><a class="back" href="#/" data-nav><span data-i18n="backIndex">← Index</span></a></p>
+    <p style="margin:0 0 26px;padding-left:4px"><a class="back" href="#/" data-nav><span data-i18n="backIndex">← Index</span></a></p>
     <div class="wall" id="graphic-wall"></div>
   </section>
 
@@ -891,7 +992,7 @@
 
 <!-- ============ LIGHTBOX: enlarged view of a detail
      page's picture. It opens below the site header; while
-     it is open the header's Index / Read links and the
+     it is open the header's ← / Read links and the
      language globe are hidden, and the × in the header
      (in the globe's place) closes it. There are no arrow buttons:
      a large chevron cursor over the right / left half of
@@ -998,21 +1099,30 @@ document.addEventListener('keydown', function(e){
 /* ===== Display: one Image / Text choice, shared by the
    index and the detail pages and chosen with the Text /
    Image words in the header (Text first). Image is the
-   initial display everywhere: on the index it is the
-   picture wall, on a detail page the work's pictures;
-   Text is the index's text table, or the work's
-   information. On the index both displays group the works
-   under their category heading, and the category filter
-   below applies to both. The detail pages' two panes are
-   switched by CSS off body[data-mode], which applyMode
-   stamps — on a phone only: on a PC both panes stand side
-   by side (TXT left, IMG right) and the toggle is hidden,
-   since pressing it would change nothing. The choice is
-   kept in memory for the session, so moving between pages
-   keeps the display the visitor left. ===== */
+   initial display: on a phone's index it is the picture
+   wall, on a detail page the work's pictures; Text is the
+   index's text table, or the work's information. On a PC
+   the index has no Image display at all — it is always the
+   text list (with the AS-style hover preview), whatever the
+   shared mode says, and the toggle is hidden there; the
+   phone index keeps the toggle and both displays. On the
+   index both displays group the works under their category
+   heading, and the category filter below applies to both.
+   The detail pages' two panes are switched by CSS off
+   body[data-mode], which applyMode stamps — on a phone
+   only: on a PC both panes stand side by side (TXT left,
+   IMG right) and the toggle is hidden, since pressing it
+   would change nothing. The choice is kept in memory for
+   the session, so moving between pages keeps the display
+   the visitor left. ===== */
 var curMode = 'image';
 function applyMode(){
-  var isImg = (curMode === 'image');
+  /* The index's Image display exists on a phone only: on a
+     PC the index always shows the text list, so isImg is
+     gated on isPhoneView() (declared with the lightbox
+     below; function declarations hoist). The detail pages
+     still follow curMode itself through body[data-mode]. */
+  var isImg = (curMode === 'image') && isPhoneView();
   var tw = document.getElementById('idx-textwrap');
   var iw = document.getElementById('idx-image');
   if (tw) tw.hidden = isImg;
@@ -1055,11 +1165,120 @@ function setCategory(cat){
   if (cat === curCat) return;
   curCat = cat;
   applyCategory();
+  hideIdxPreview();
   var listEl = document.querySelector('#view-top .idx-list');
   if (listEl) listEl.scrollTop = 0;
   var imgEl = document.getElementById('idx-image');
   if (imgEl) imgEl.scrollTop = 0;
   window.scrollTo(0, 0);
+}
+
+/* ===== Index hover preview (PC, mouse only), after AS =====
+   Hovering a row of the index's text list floats that work's
+   representative picture — the row's data-img, the same
+   thumbnail the image display uses (ane-1 for 姉の家, bath-3
+   for BATHHOUSE, each graphic work's own picture) — small,
+   beside the cursor, following it as it moves over the
+   list, with the work's title, year and category (deepest
+   name) lined up under the picture as a caption; the row
+   itself takes a light gray background (the .irow:hover
+   rule). The preview shows ONLY while the cursor is over
+   a row — the moment it leaves the rows (into the list's
+   empty area below them, or out of the list altogether)
+   the preview hides — and its position is clamped inside
+   the list's own box, so it never appears outside the
+   index column. The preview never takes pointer events, so
+   clicking the row still opens the work while the preview
+   is up. Touch devices never get it: the handlers run only
+   in a hover-capable, fine-pointer environment, matching
+   the CSS condition, so on touch the index stays a plain
+   text list and a tap opens the work as before. */
+var idxPreview = document.getElementById('idx-preview');
+var idxPreviewImg = document.getElementById('idx-preview-img');
+var idxPreviewTitle = document.getElementById('idx-preview-title');
+var idxPreviewYear = document.getElementById('idx-preview-year');
+var idxPreviewCat = document.getElementById('idx-preview-cat');
+var idxPreviewRow = null;
+var hoverFineMq = window.matchMedia ? window.matchMedia('(hover:hover) and (pointer:fine)') : null;
+function showIdxPreview(row){
+  if (!idxPreview || !row) return;
+  var src = row.getAttribute('data-img');
+  if (!src) return;
+  if (idxPreviewRow !== row){
+    idxPreviewRow = row;
+    idxPreviewImg.src = src;
+    var titleEl = row.querySelector('.c-title');
+    if (titleEl && idxPreviewTitle) idxPreviewTitle.innerHTML = titleEl.innerHTML;
+    var altEl = row.querySelector(curLang === 'ja' ? '.t-ja' : '.t-en') || titleEl;
+    idxPreviewImg.alt = altEl ? altEl.textContent : '';
+    var yearEl = row.querySelector('.c-year');
+    if (yearEl && idxPreviewYear) idxPreviewYear.textContent = yearEl.textContent;
+    var catEl = row.querySelector('.c-cat');
+    if (catEl && idxPreviewCat) idxPreviewCat.innerHTML = catEl.innerHTML;
+  }
+  idxPreview.hidden = false;
+}
+function hideIdxPreview(){
+  idxPreviewRow = null;
+  if (idxPreview) idxPreview.hidden = true;
+}
+/* The preview floats beside the cursor and follows it:
+   offset to the cursor's right, with its top edge just
+   below the cursor so it grows downward and never covers
+   the row being hovered (the AS placement), flipped to
+   the cursor's left near the right edge, and clamped
+   inside the index list's own box on every side — it
+   never spills outside the list column, into the empty
+   space below the rows or past the column's edges; near
+   the list's bottom edge it shifts up just enough to
+   stay inside. The picture's load event re-runs the
+   positioning, since the box only reaches its full
+   height once the picture itself arrives. */
+var idxPreviewPos = null;
+function moveIdxPreview(){
+  if (!idxPreview || idxPreview.hidden || !idxPreviewPos) return;
+  var list = document.querySelector('#view-top .idx-list');
+  if (!list) return;
+  var r = list.getBoundingClientRect();
+  var w = idxPreview.offsetWidth, h = idxPreview.offsetHeight;
+  var x = idxPreviewPos.x + 24;
+  if (x + w > r.right - 8) x = idxPreviewPos.x - w - 24;
+  var maxX = r.right - w - 8;
+  if (x > maxX) x = maxX;
+  if (x < r.left + 8) x = r.left + 8;
+  var y = idxPreviewPos.y + 16;
+  var maxY = r.bottom - h - 8;
+  if (y > maxY) y = maxY;
+  if (y < r.top + 8) y = r.top + 8;
+  idxPreview.style.left = x + 'px';
+  idxPreview.style.top = y + 'px';
+}
+if (idxPreviewImg) idxPreviewImg.addEventListener('load', moveIdxPreview);
+var idxListEl = document.querySelector('#view-top .idx-list');
+if (idxListEl){
+  idxListEl.addEventListener('mouseover', function(e){
+    if (!hoverFineMq || !hoverFineMq.matches) return;
+    var row = closestBy(e.target, function(n){ return n.classList && n.classList.contains('irow'); });
+    if (row){
+      showIdxPreview(row);
+      idxPreviewPos = { x: e.clientX, y: e.clientY };
+      moveIdxPreview();
+    }
+  });
+  idxListEl.addEventListener('mousemove', function(e){
+    if (!hoverFineMq || !hoverFineMq.matches) return;
+    /* The preview lives only while the cursor is on a row:
+       moving off the rows — into the list's empty area
+       below them, its padding, or anywhere else in the
+       column that is not a row — hides it at once, so it
+       never lingers in the blank space under a short list. */
+    var row = closestBy(e.target, function(n){ return n.classList && n.classList.contains('irow'); });
+    if (!row){ hideIdxPreview(); return; }
+    showIdxPreview(row);
+    idxPreviewPos = { x: e.clientX, y: e.clientY };
+    moveIdxPreview();
+  });
+  idxListEl.addEventListener('mouseleave', hideIdxPreview);
 }
 
 /* ===== Router =====
@@ -1075,6 +1294,7 @@ function setCategory(cat){
 var indexReturn = null;
 function route(hashOverride){
   closeLightbox();
+  hideIdxPreview();
   var prevActive = document.querySelector('.view.active');
   if (prevActive && prevActive.id === 'view-top'){
     var listEl = document.querySelector('#view-top .idx-list');
@@ -1116,9 +1336,9 @@ function route(hashOverride){
   for (var i = 0; i < views.length; i++) views[i].classList.toggle('active', views[i].id === view);
   document.body.setAttribute('data-view', view);
   /* Detail pages: the header's second row carries the
-     work's title and year where the back symbol used to be
-     — there is no back button, and the body repeats neither
-     (the Index link in row 1 is the way back). Fill them
+     work's title and year, and the body repeats neither
+     (the name in row 1, and the ← beside Read, are the
+     way back). Fill them
      for the current work; the graphic item's data is the
      `g` chosen in the branch above. */
   var hdrTitle = document.getElementById('hdr-detail-title');
@@ -1252,9 +1472,12 @@ document.addEventListener('keydown', function(e){
   else if (e.key === 'ArrowLeft') lbStep(-1);
   else if (e.key === 'Escape') closeLightbox();
 });
-/* Shrinking to phone width while enlarged closes the
-   view — a phone never shows the enlargement. */
-window.addEventListener('resize', function(){ if (isPhoneView()) closeLightbox(); });
+/* Crossing the phone breakpoint re-applies the display —
+   the index's image wall exists on a phone only — and drops
+   any hover preview; shrinking to phone width while
+   enlarged also closes the view, since a phone never shows
+   the enlargement. */
+window.addEventListener('resize', function(){ applyMode(); hideIdxPreview(); if (isPhoneView()) closeLightbox(); });
 var lbTouchX = null;
 lbEl.addEventListener('touchstart', function(e){ lbTouchX = e.changedTouches[0].clientX; }, {passive:true});
 lbEl.addEventListener('touchend', function(e){
@@ -1325,6 +1548,16 @@ document.addEventListener('click', function(e){
     try { location.hash = href; } catch (err2) {}
   }
   route(href);
+});
+/* Images never start a native drag: together with the
+   user-select / -webkit-user-drag CSS on img above, this keeps
+   a picture from ever being taken into the browser's selection
+   (and painted orange) while clicking through it. Plain clicks
+   are untouched, so tiles still open their detail page and
+   detail pictures still open the lightbox. Text selection is
+   deliberately left alone. */
+document.addEventListener('dragstart', function(e){
+  if (e.target && e.target.tagName === 'IMG') e.preventDefault();
 });
 window.addEventListener('popstate', function(){ route(); });
 window.addEventListener('hashchange', route);
