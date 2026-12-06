@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Noto+Sans+JP:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Noto+Sans+JP:wght@400&family=Zen+Kaku+Gothic+New:wght@400&display=swap">
 <title>NAOKI IGAWA</title>
 <style>
   /* Type (Studio Hashimura, confirmed 2026-11-24): ONE grotesque sans
@@ -16,10 +16,12 @@
      throughout — 15px, the header top row's size — line-height ~1.4.
      Since 2026-11-28 the face is a WEB font loaded from Google
      Fonts (see the <link> tags in the head), so every visitor sees
-     the same letterforms on any system: Inter for Latin, Noto Sans
-     JP for Japanese, at weight 400 only — the one weight the site
-     has always used. Behind them the stack keeps the former system
-     fonts (Helvetica Neue, Hiragino, Yu Gothic, …) as fallbacks,
+     the same letterforms on any system: Inter for Latin, Zen Kaku
+     Gothic New for Japanese (adopted 2026-12-06, replacing Noto
+     Sans JP, which stays in the stack as a fallback), at weight
+     400 only — the one weight the site has always used. Behind
+     them the stack keeps the former system fonts (Helvetica Neue,
+     Hiragino, Yu Gothic, …) as fallbacks,
      for the moments before the web fonts arrive or if they fail.
      Black on white throughout; the one exception is the
      selected side of a selection pair, shown in gray
@@ -27,7 +29,7 @@
      underlines mark selection anywhere.
      Scrollbars hidden (overlay style); selection orange with black text. */
   :root{
-    --sans:"Inter","Noto Sans JP","Helvetica Neue",Helvetica,Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic",YuGothic,sans-serif;
+    --sans:"Inter","Zen Kaku Gothic New","Noto Sans JP","Helvetica Neue",Helvetica,Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic",YuGothic,sans-serif;
   }
   body{
     --bg:#ffffff; --ink:#000000; --ink2:#000000; --muted:#999999; --gray:#999999;
@@ -245,9 +247,12 @@
        24px before the ？ that the ？ keeps before the
        globe, on the same centre line (top:10px, the
        phone header's top padding, in the same 36px box).
-     While the lightbox is open the arrow is hidden (see
-     the body.lb-open rules below), together with the
-     Read link. The arrow is drawn in two pieces: an
+     The arrow stays while the lightbox is open, too
+     (2026-12-06): it is NOT among the header items the
+     body.lb-open rules hide — only the Read link and
+     the globe give way there — and pressing it while
+     enlarged returns to the index as usual (route()
+     closes the view first). The arrow is drawn in two pieces: an
      inline SVG head — the open "く" chevron, drawn
      with a wide vertical spread (16 of its 20 units) so
      the point reads clearly larger than a font glyph's —
@@ -1161,11 +1166,12 @@
      .site-footer is hidden here, both panes run to the
      screen's bottom edge, and the copyright line instead
      stands as .d-copy — the .d-info column's own copy of
-     the line, FIXED to the bottom left of the screen at
-     the very place the shared footer stands on the other
-     pages (see the .d-copy rules inside the block below):
-     it never rides up when the text is short and never
-     moves while either pane scrolls. Inside the grid, .d-info (left)
+     the line, the last item of the column's flow (see
+     the .d-copy rules inside the block below): it is not
+     always on display, and only when the column is
+     scrolled to its very end does it stand at the bottom
+     left, at the very place the shared footer stands on
+     the other pages. Inside the grid, .d-info (left)
      and .d-images (right) are each their own vertical
      scroll container — wheeling or swiping over one pane
      moves that pane alone (overscroll-behavior:contain
@@ -1197,15 +1203,15 @@
     body[data-view="view-work-ane"] .d-images,
     body[data-view="view-work-bath"] .d-images,
     body[data-view="view-graphic-item"] .d-images{min-width:0;min-height:0;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
-    /* The text column's bottom padding clears the fixed
-       copyright line (see .d-copy below): the line's box
-       occupies the bottom 20px + its 21px line height of
-       the screen, so 57px of padding leaves the same 16px
-       of air above it that the column's end used to keep
-       when the text is scrolled to its very end. */
+    /* The text column's bottom padding is the 20px below
+       the copyright line (see .d-copy below) — the shared
+       footer's own bottom padding — so when the column is
+       scrolled to its very end, the line stands at exactly
+       the footer's place, 20px above the screen's bottom
+       edge. */
     body[data-view="view-work-ane"] .d-info,
     body[data-view="view-work-bath"] .d-info,
-    body[data-view="view-graphic-item"] .d-info{padding-bottom:57px}
+    body[data-view="view-graphic-item"] .d-info{padding-bottom:20px}
     body[data-view="view-work-ane"] .d-images,
     body[data-view="view-work-bath"] .d-images,
     body[data-view="view-graphic-item"] .d-images{align-content:start;padding-bottom:16px}
@@ -1213,29 +1219,27 @@
        is hidden on PC detail pages, so <main> — and with
        it both panes — runs to the bottom edge of the
        screen, and the copyright line shows as .d-copy
-       instead: the same line, FIXED to the screen's
-       bottom left at exactly the shared footer's place
-       on the other pages — its left edge on the site's
-       one left line (16px, the footer's own left inset)
-       and its line box ending 20px above the bottom
-       edge (the footer's own bottom padding). Being
-       fixed, it is out of the text column's flow: a
-       short text never pulls it up, and scrolling
-       either pane never moves it. It carries the page
-       ground as its background (and a small right pad)
-       so text scrolling beneath it in its own column
-       never shows through the line itself, and it sits
-       at z-index 30 — above the panes, below the header
-       (60) and the lightbox (55), which cover it while
-       a picture is enlarged. */
+       instead: the same line, standing IN the text
+       column's flow as its last item. It is NOT fixed
+       and not always on display: it comes into view
+       only when the text column is scrolled to its very
+       end, where it stands at exactly the shared
+       footer's place on the other pages — its left edge
+       on the site's one left line (16px, the footer's
+       own left inset, via the column's own padding) and
+       its line box ending 20px above the bottom edge
+       (the column's bottom padding above, the footer's
+       own bottom padding). */
     body[data-view="view-work-ane"] .site-footer,
     body[data-view="view-work-bath"] .site-footer,
     body[data-view="view-graphic-item"] .site-footer{display:none}
     /* Scoped to the text column so this beats the base
        .d-copy{display:none} rule further down the sheet,
-       which would otherwise win on source order alone. */
-    .d-info .d-copy{display:block;position:fixed;left:16px;bottom:20px;z-index:30;
-      padding:0 12px 0 0;background:var(--bg)}
+       which would otherwise win on source order alone.
+       The 24px top margin is the footer's own top
+       padding — the air the line keeps above itself on
+       the other pages. */
+    .d-info .d-copy{display:block;margin-top:24px}
   }
 
   /* ===== LIGHTBOX: the enlarged view of a detail page's
@@ -1250,11 +1254,12 @@
      area is padded to start below the header, so the
      header — the name and the work's title stay
      visible on top. While the view is open, though, the
-     ← / Read links and the language switch's globe
-     are hidden, and a × button stands in the globe's
-     exact place at the header's top right (see the
-     .hdr-close rules below); it or the Escape key closes
-     the view. The picture is shown as large
+     Read link and the language switch's globe are
+     hidden, and a × button stands in the globe's exact
+     place at the header's top right (see the .hdr-close
+     rules below); it or the Escape key closes the view.
+     The ← beside the name stays, exactly as it stands
+     on the page itself. The picture is shown as large
      as the area below the header allows, at its natural
      aspect ratio. While enlarged, the visitor moves to the
      previous / next picture of the same work without
@@ -1282,30 +1287,69 @@
      stands smaller here than a picture does. */
   .lb-video{display:block;width:auto;height:auto;max-width:100%;max-height:100%;background:#000}
   /* The navigation sign in the enlarged view is the cursor
-     itself — a large chevron (く shape), drawn as an SVG
-     cursor 56px across with its point at the hotspot. The
-     script stamps .lb-go-next over the view's right half
-     and .lb-go-prev over its left half (see the mousemove
-     handler below); with a single picture neither class is
-     set and the cursor stays default. The close button is
-     a <button>, so it keeps the ordinary pointer cursor. */
-  .lightbox.lb-go-next{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpolyline points='20,10 38,28 20,46' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 28 28,pointer}
-  .lightbox.lb-go-prev{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpolyline points='36,10 18,28 36,46' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") 28 28,pointer}
+     itself — a large chevron (く shape), 56px across,
+     centred on the pointer: pointing right over the view's
+     right half (next), reversed over its left half
+     (previous). Its stroke is FOUR units of the 56 — twice
+     the weight it first shipped with, and proportionally
+     the header marks' own weight (the globe's and the ×'s
+     1.5 at 24px): at two units the sign's diagonal arms
+     anti-aliased down to a faint gray hairline and read as
+     barely there against the white ground and the pictures
+     alike (reported again 2026-12-06, with a video, after
+     the follower change below had already landed), so the
+     arms are drawn heavier, with round caps and a round
+     join, and the ink spans a touch more of the box. It is NOT an OS cursor image: the sign is
+     the .lb-cursor element inside the view, and the script
+     moves it with the pointer (see the follower code
+     below). An earlier version swapped two SVG cursor
+     images by class on every mousemove, and in the user's
+     browser the OS cursor strobed between the chevron and
+     the plain arrow while it moved — the sign only half
+     rendered, flickering as it went (reported 2026-12-06,
+     with a video). A DOM element composited by the page
+     itself cannot strobe that way, so while navigation is
+     possible (two or more pictures) the native cursor is
+     hidden over the view — .lb-nav, stamped by the script
+     once the pointer first moves over the view — and the
+     follower takes its place. With a single picture there
+     is no .lb-nav and no follower: the cursor stays
+     default. Over an enlarged video the follower steps
+     aside and the native cursor returns (.lb-cursor-off),
+     because the video's own controls need the real pointer.
+     The close button is a <button> in the header, outside
+     the view, so it keeps the ordinary pointer cursor. */
+  .lightbox.lb-nav,
+  .lightbox.lb-nav .lb-img{cursor:none}
+  .lightbox.lb-nav.lb-cursor-off,
+  .lightbox.lb-nav.lb-cursor-off .lb-video{cursor:default}
+  .lb-cursor{position:absolute;left:0;top:0;z-index:5;width:56px;height:56px;
+    margin:-28px 0 0 -28px;pointer-events:none;color:var(--ink);will-change:transform}
+  .lb-cursor svg{display:block}
+  .lb-cursor.flip svg{transform:scaleX(-1)}
   /* The close button stands in the header, in the language
      switch's globe's exact place: while the enlarged view
-     is open (body.lb-open) the Index / Read links and the
-     globe are hidden, and this × shows instead at the top
+     is open (body.lb-open) the Read link and the globe
+     are hidden, and this × shows instead at the top
      right. It is the globe button's twin — the same 36px
-     height and 0 4px side padding, the same 17×17 SVG
+     height and 0 4px side padding, the same 24×24 SVG
      canvas with the same 1.5 stroke (not a font's ×
-     glyph) — so the mark sits precisely on the globe's
-     line. The name and the work's title stay
-     visible; the IMG / TXT toggle is already hidden on a
-     PC detail page, the only place the view opens. */
+     glyph), its two strokes spanning the same 3-to-21
+     extent as the globe's circle — so the mark sits
+     precisely on the globe's line and the swap changes
+     the glyph alone, with no jump in size or place.
+     (The × had kept its old 17×17 canvas when the globe
+     grew to 24×24 to match the ？ beside it, so whenever
+     the view opened the mark shrank, thinned and shifted
+     in its narrower button; the two are one size again,
+     2026-12-06.) The name, the ← beside it and the
+     work's title stay visible; the IMG / TXT toggle is
+     already hidden on a PC detail page, the only place
+     the view opens. */
   .hdr-close{display:none;align-items:center;min-height:36px;padding:0 4px;
     font-size:15px;line-height:1.3;color:var(--ink);white-space:nowrap}
   .hdr-close svg{display:block}
-  body.lb-open .h-read,body.lb-open .h-arrow{display:none}
+  body.lb-open .h-read{display:none}
   body.lb-open .lang-toggle{display:none}
   body.lb-open .hdr-close{display:inline-flex}
   @media(hover:hover) and (pointer:fine){
@@ -1327,21 +1371,22 @@
      On a PC detail page there is no footer band: the
      footer is hidden there (see the PC detail block
      above) and the same line instead stands as .d-copy,
-     fixed to the bottom left of the screen at this
-     footer's own place. ===== */
+     the last item of the text column, at this footer's
+     own place once the column is scrolled to its end. ===== */
   .site-footer{flex:none;padding:24px 12px 20px 16px;font-size:15px;line-height:1.4;color:var(--ink);text-align:left}
   /* The copyright line inside a detail page's text
      column: the .d-info column's own copy of the line,
-     set in the footer's own type. On a PC detail page
-     the PC block above fixes it to the screen's bottom
-     left — left edge at 16px, line box ending 20px
-     above the bottom edge, exactly where the shared
-     footer stands on the other pages — out of the
-     column's flow, so it stays put however short the
-     text is and whichever pane scrolls. Hidden except
-     on PC detail pages (the PC block above switches it
-     on) — on a phone the shared footer below <main>
-     carries the line instead. */
+     set in the footer's own type, standing in the
+     column's flow as its last item. On a PC detail page
+     the PC block above switches it on: it is not fixed
+     and not always on display — it comes into view only
+     when the column is scrolled to its very end, where
+     it stands exactly where the shared footer stands on
+     the other pages (left edge on the 16px line, its
+     line box ending 20px above the bottom edge).
+     Hidden except on PC detail pages (the PC block
+     above switches it on) — on a phone the shared
+     footer below <main> carries the line instead. */
   .d-copy{display:none;font-size:15px;line-height:1.4;color:var(--ink);text-align:left}
 
 </style>
@@ -1424,10 +1469,11 @@
   <div class="lang-switch">
     <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Language" aria-haspopup="true" aria-expanded="false"><svg class="globe-ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18"/><path d="M4.6 6.8h14.8"/><path d="M4.6 17.2h14.8"/></svg></button>
     <!-- While a picture is enlarged, the globe and the
-         ← / Read links are hidden and this × stands
-         in the globe's place, closing the enlarged view
-         (see the .hdr-close rules and body.lb-open). -->
-    <button type="button" class="hdr-close" id="lb-close" aria-label="Close"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4L4 20"/></svg></button>
+         Read link are hidden and this × stands in the
+         globe's place, closing the enlarged view (the
+         ← beside the name stays). See the .hdr-close
+         rules and body.lb-open. -->
+    <button type="button" class="hdr-close" id="lb-close" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M21 3L3 21"/></svg></button>
     <div class="lang-panel" id="lang-panel" role="menu" hidden>
       <button type="button" class="lang-opt on" data-lang-opt="ja" role="menuitem">日本語</button>
       <button type="button" class="lang-opt" data-lang-opt="en" role="menuitem">English</button>
@@ -1717,10 +1763,12 @@
           <p class="lang-en">Zakki may be no more than an ordinary act of recording dressed up as a method. But most people, professionals included, only think they have recorded. Notes of a memo's level cannot be re-experienced, and the record must not be a staging produced afterward by someone else. Therefore the record proceeds in parallel with the design, in a consistent format prepared through extensive book studies in advance.</p>
           <p class="lang-en">The act of design is a search for newness, but for a student it is premature (at least for me). Yet the warm-up exercises for it should be possible. My master's thesis design began from this feeling. The newness I seek exists abundantly in the world, but to design it intentionally is very difficult, because it comes about through the collision of all kinds of phenomena. By making zakki the intersection of all phenomena, I caused that collision to happen incidentally. The result was a form difficult to describe. Zakki is the reference for it.</p>
         </div>
-        <!-- The copyright line: on a PC it is fixed to
-             the screen's bottom left at the shared
-             footer's place (see .d-copy); on a phone it
-             stays hidden and the shared footer carries it. -->
+        <!-- The copyright line: the text column's last
+             item — on a PC it shows at the column's end,
+             at the shared footer's place, once the column
+             is scrolled to the bottom (see .d-copy); on a
+             phone it stays hidden and the shared footer
+             carries it. -->
         <div class="d-copy">© 2026 NAOKI IGAWA</div>
       </div>
       <div class="d-images">
@@ -1801,10 +1849,12 @@
           <p class="lang-ja">規格住宅の大壁と真壁の見切として付柱や付梁を設ける。大壁側の巾木廻縁は真壁側の高さに合わせて再度施す。こうして大壁を真壁のように扱うことで、まず全体をひとつにする。そこへ新しい用途に応じたカーテンでリプランニングする。しかし既存骨格に対してカーテンがズレとして独立するので、インテリア（塗装、家具、照明、鏡、モールディング等）を用いて全体をまたひとつにする。このような規格住宅の判断を尊重する足し算を抜粋したドローイングである。</p>
           <p class="lang-en">“Hesitant Addition.” Attached posts and beams are added where the ōkabe (large-wall) and shinkabe (true-wall) constructions of a standardised house meet. The skirting and cornice on the ōkabe side are redone to match the height of the shinkabe side. By treating the ōkabe as if it were shinkabe, the whole is first made one. The plan is then rearranged with curtains suited to the new use. Because the curtains stand apart from the existing frame as a misalignment, interior elements — paint, furniture, lighting, mirrors, mouldings — are used to bring the whole together once again. This drawing excerpts such an addition, one that respects the judgements embedded in the standardised house.</p>
         </div>
-        <!-- The copyright line: on a PC it is fixed to
-             the screen's bottom left at the shared
-             footer's place (see .d-copy); on a phone it
-             stays hidden and the shared footer carries it. -->
+        <!-- The copyright line: the text column's last
+             item — on a PC it shows at the column's end,
+             at the shared footer's place, once the column
+             is scrolled to the bottom (see .d-copy); on a
+             phone it stays hidden and the shared footer
+             carries it. -->
         <div class="d-copy">© 2026 NAOKI IGAWA</div>
       </div>
       <div class="d-images">
@@ -1842,21 +1892,29 @@
 <!-- Copyright: one line at the very bottom of the page.
      On a PC detail page this footer is hidden and the line
      instead stands as the .d-copy item inside each detail
-     page's text column, fixed to the screen's bottom left
-     at this footer's own place. -->
+     page's text column — its last item, seen at this
+     footer's own place when the column is scrolled to
+     its end. -->
 <footer class="site-footer">© 2026 NAOKI IGAWA</footer>
 
 <!-- ============ LIGHTBOX: enlarged view of a detail
      page's picture. It opens below the site header; while
-     it is open the header's ← / Read links and the
-     language globe are hidden, and the × in the header
-     (in the globe's place) closes it. There are no arrow buttons:
+     it is open the header's Read link and the language
+     globe are hidden (the ← beside the name stays), and
+     the × in the header (in the globe's place) closes it. There are no arrow buttons:
      a large chevron cursor over the right / left half of
      the view is the sign, and clicking that half moves to
      the next / previous picture without closing it. ============ -->
 <div class="lightbox" id="lightbox" hidden>
   <img class="lb-img" id="lb-img" alt="">
   <video class="lb-video" id="lb-video" controls playsinline preload="metadata" hidden></video>
+  <!-- The chevron sign that follows the pointer in place
+       of the native cursor (see the .lb-cursor rules and
+       the follower code in the script). One drawing,
+       pointing right (next); the script flips it over the
+       view's left half. Hidden until the pointer first
+       moves over the view with somewhere to move to. -->
+  <div class="lb-cursor" id="lb-cursor" hidden aria-hidden="true"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="19,9 39,28 19,47"/></svg></div>
 </div>
 
 <script>
@@ -2189,8 +2247,9 @@ function route(hashOverride){
        architecture pages' static markup; CSS shows the
        selected one. The copyright line (.d-copy) ends
        the built block, exactly as on the architecture
-       pages — on a PC CSS fixes it to the screen's
-       bottom left at the shared footer's place. */
+       pages — on a PC it stands at the text column's
+       end, at the shared footer's place, once the
+       column is scrolled to the bottom. */
     document.getElementById('gi-flow').innerHTML =
       '<div class="d-spec">' +
       '<div class="d-spec-ja lang-ja">' +
@@ -2325,6 +2384,7 @@ var lbList = [], lbIndex = 0;
 var lbEl = document.getElementById('lightbox');
 var lbImg = document.getElementById('lb-img');
 var lbVideo = document.getElementById('lb-video');
+var lbCursor = document.getElementById('lb-cursor');
 /* A picture enlarged here fills the area below the header
    because a photograph's own pixels are larger than that
    area, so the shared max-width / max-height caps are
@@ -2350,6 +2410,7 @@ function fitLbVideo(){
   var s = Math.min(availW / vw, availH / vh);
   lbVideo.style.width = Math.floor(vw * s) + 'px';
   lbVideo.style.height = Math.floor(vh * s) + 'px';
+  lbCacheVideoRect();
 }
 /* Phone = 640px and under — the same breakpoint the CSS
    uses for the single-column detail layout and the
@@ -2397,8 +2458,7 @@ function openLightbox(list, index){
 function closeLightbox(){
   if (!lbEl || lbEl.hidden) return;
   lbEl.hidden = true;
-  lbEl.classList.remove('lb-go-prev');
-  lbEl.classList.remove('lb-go-next');
+  lbCursorStop();
   document.body.classList.remove('lb-open');
   if (lbVideo){ lbVideo.pause(); lbVideo.removeAttribute('src'); lbVideo.load(); lbVideo.hidden = true; lbVideo.style.width = ''; lbVideo.style.height = ''; }
   if (lbImg) lbImg.hidden = false;
@@ -2409,21 +2469,96 @@ function lbStep(d){
   lbShow();
 }
 document.getElementById('lb-close').addEventListener('click', function(){ closeLightbox(); });
-/* The chevron cursor follows the pointer's half of the
-   view: right half — the right-pointing chevron (next);
-   left half — the same chevron reversed (previous). The
-   classes carry the SVG cursors (see the .lightbox rules
-   above). With a single picture neither class is set. */
-lbEl.addEventListener('mousemove', function(e){
-  if (lbList.length < 2){
-    lbEl.classList.remove('lb-go-prev');
-    lbEl.classList.remove('lb-go-next');
+/* ===== The chevron sign follows the pointer =====
+   The sign is a page element (.lb-cursor), NOT an OS
+   cursor image. The earlier version swapped two SVG
+   cursor images by toggling classes on every mousemove,
+   and in the user's browser the OS cursor strobed
+   between the chevron and the plain arrow while it
+   moved — the sign only half rendered, flickering as it
+   went (reported 2026-12-06, with a video). A DOM
+   element the page composites itself cannot strobe that
+   way, so the native cursor is hidden over the view
+   (.lb-nav) and this follower takes its place: right
+   half — the chevron pointing right (next); left half —
+   the same chevron flipped (previous).
+   The handler only RECORDS the pointer's position; one
+   requestAnimationFrame loop applies it — the position
+   rounded to whole pixels, the transform and the flip
+   touched only when they actually change — so a burst of
+   mousemove events never repaints the sign more than
+   once a frame and it never shimmers at sub-pixel
+   positions. The loop runs only while the view is open.
+   With a single picture there is nowhere to move: no
+   follower, and the native cursor stays as it is. Over
+   an enlarged video the follower steps aside and the
+   native cursor returns, because the video's own
+   controls need the real pointer — the video's box is
+   cached when it is fitted (see fitLbVideo), never
+   measured per frame. */
+var lbPtr = null, lbPtrDirty = false, lbRaf = 0;
+var lbAppliedX = null, lbAppliedY = null, lbAppliedNext = null, lbAppliedOff = null;
+var lbVideoRect = null;
+function lbCacheVideoRect(){
+  if (!lbVideo || lbVideo.hidden){ lbVideoRect = null; return; }
+  var r = lbVideo.getBoundingClientRect();
+  lbVideoRect = {left:r.left, top:r.top, right:r.right, bottom:r.bottom};
+}
+function lbCursorTick(){
+  lbRaf = 0;
+  if (!lbEl || lbEl.hidden) return;
+  lbRaf = requestAnimationFrame(lbCursorTick);
+  if (!lbPtrDirty) return;
+  lbPtrDirty = false;
+  if (!lbPtr || lbList.length < 2){
+    if (lbCursor) lbCursor.hidden = true;
     return;
   }
-  var r = lbEl.getBoundingClientRect();
-  var next = e.clientX >= r.left + r.width / 2;
-  lbEl.classList.toggle('lb-go-next', next);
-  lbEl.classList.toggle('lb-go-prev', !next);
+  var x = Math.round(lbPtr.x), y = Math.round(lbPtr.y);
+  var next = lbPtr.x >= window.innerWidth / 2;
+  var off = !!(lbVideoRect &&
+    lbPtr.x >= lbVideoRect.left && lbPtr.x <= lbVideoRect.right &&
+    lbPtr.y >= lbVideoRect.top && lbPtr.y <= lbVideoRect.bottom);
+  if (!lbEl.classList.contains('lb-nav')) lbEl.classList.add('lb-nav');
+  if (off !== lbAppliedOff){
+    lbAppliedOff = off;
+    lbEl.classList.toggle('lb-cursor-off', off);
+    if (lbCursor) lbCursor.hidden = off;
+  }
+  if (off) return;
+  if (lbCursor){
+    if (lbCursor.hidden) lbCursor.hidden = false;
+    if (x !== lbAppliedX || y !== lbAppliedY){
+      lbCursor.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      lbAppliedX = x; lbAppliedY = y;
+    }
+    if (next !== lbAppliedNext){
+      lbAppliedNext = next;
+      lbCursor.classList.toggle('flip', !next);
+    }
+  }
+}
+function lbCursorStop(){
+  if (lbRaf){ cancelAnimationFrame(lbRaf); lbRaf = 0; }
+  lbPtr = null; lbPtrDirty = false;
+  lbAppliedX = lbAppliedY = lbAppliedNext = lbAppliedOff = null;
+  lbVideoRect = null;
+  lbEl.classList.remove('lb-nav');
+  lbEl.classList.remove('lb-cursor-off');
+  if (lbCursor) lbCursor.hidden = true;
+}
+lbEl.addEventListener('mousemove', function(e){
+  lbPtr = {x:e.clientX, y:e.clientY};
+  lbPtrDirty = true;
+  if (!lbRaf && !lbEl.hidden) lbRaf = requestAnimationFrame(lbCursorTick);
+});
+/* The pointer leaving the view takes the sign with it;
+   moving over the header above the view fires this too
+   (the header is outside the overlay), so the sign never
+   lingers at the view's top edge under the header. */
+lbEl.addEventListener('mouseleave', function(){
+  lbPtr = null;
+  lbPtrDirty = true;
 });
 /* Clicking the view moves the way the cursor points:
    right half to the next picture, left half to the
@@ -2458,6 +2593,11 @@ window.addEventListener('resize', function(){ applyMode(); hideIdxPreview(); if 
    its max-width / max-height caps (fitLbVideo does
    nothing while no video is showing). */
 window.addEventListener('resize', function(){ fitLbVideo(); });
+/* A resize moves the enlarged video's box; refresh the
+   follower's cached copy of it (fitLbVideo above already
+   re-caches after re-fitting — this covers the picture
+   case, where the cache simply clears). */
+window.addEventListener('resize', function(){ lbCacheVideoRect(); });
 var lbTouchX = null;
 lbEl.addEventListener('touchstart', function(e){ lbTouchX = e.changedTouches[0].clientX; }, {passive:true});
 lbEl.addEventListener('touchend', function(e){
@@ -2562,6 +2702,7 @@ document.addEventListener('dragstart', function(e){
 });
 window.addEventListener('popstate', function(){ route(); });
 window.addEventListener('hashchange', route);
+
 applyMode();
 route();
 </script>
